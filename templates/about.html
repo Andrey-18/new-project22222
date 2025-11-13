@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .about-section {
+        padding: 4rem 0;
+    }
+    
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+    
+    .about-text h1 {
+        font-weight: 300;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .about-text p {
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+        font-size: 1.1rem;
+    }
+    
+    .about-image {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+    }
+    
+    @media (max-width: 768px) {
+        .about-content {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .about-image {
+            height: 300px;
+        }
+    }
+</style>
+
+<div class="container">
+    <section class="about-section">
+        <div class="about-content">
+            <div class="about-text">
+                <h1>Обо мне</h1>
+                <p>Привет! Я Анастасия Иванова — профессиональный фотограф с 8-летним опытом работы в сфере свадебной, портретной и семейной фотографии.</p>
+                <p>Моя философия — создавать естественные, эмоциональные снимки, которые будут радовать вас долгие годы. Я верю, что лучшие кадры получаются, когда люди расслаблены и наслаждаются моментом.</p>
+                <p>Работала с более чем 200 парами и семьями, мои работы публиковались в свадебных изданиях и блогах. Постоянно совершенствую свои навыки, посещая мастер-классы и воркшопы.</p>
+                <p>Давайте создадим что-то прекрасное вместе!</p>
+            </div>
+            <div>
+                <img src="/static/images/about-photo.jpg" alt="Анастасия Иванова" class="about-image">
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

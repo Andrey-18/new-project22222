@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .services-header {
+        text-align: center;
+        padding: 4rem 0 2rem;
+        background: #f8f8f8;
+        margin-bottom: 3rem;
+    }
+
+    .services-title {
+        font-weight: 300;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .services-subtitle {
+        font-size: 1.2rem;
+        font-weight: 300;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        padding: 2rem 0;
+        margin-bottom: 4rem;
+    }
+
+    .service-card {
+        border: 1px solid #eee;
+        padding: 2.5rem;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+        background: white;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .service-card.popular {
+        border: 2px solid #333;
+        position: relative;
+    }
+
+    .popular-badge {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #333;
+        color: white;
+        padding: 5px 15px;
+        font-size: 0.8rem;
+        border-radius: 15px;
+    }
+
+    .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .service-name {
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .service-price {
+        font-size: 2rem;
+        font-weight: 300;
+        margin-bottom: 1.5rem;
+        color: #333;
+    }
+
+    .service-description {
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+        color: #666;
+    }
+
+    .service-features {
+        list-style: none;
+        margin-bottom: 2rem;
+        text-align: left;
+    }
+
+    .service-features li {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        position: relative;
+        padding-left: 1.5rem;
+    }
+
+    .service-features li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #4CAF50;
+        font-weight: bold;
+    }
+
+    .service-button {
+        display: inline-block;
+        padding: 12px 30px;
+        border: 1px solid #333;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s;
+        background: none;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .service-button:hover {
+        background: #333;
+        color: white;
+    }
+
+    .booking-section {
+        background: #f8f8f8;
+        padding: 4rem 0;
+        text-align: center;
+    }
+
+    .booking-content {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .booking-title {
+        font-weight: 300;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .booking-text {
+        margin-bottom: 2rem;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .contact-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .contact-item {
+        text-align: center;
+    }
+
+    .contact-item strong {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+
+    @media (max-width: 768px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .service-card {
+            padding: 1.5rem;
+        }
+
+        .contact-info {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="services-header">
+    <div class="container">
+        <h1 class="services-title">Услуги и цены</h1>
+        <p class="services-subtitle">Профессиональная фотосъемка для ваших самых важных моментов. Индивидуальный подход к каждому клиенту.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="services-grid">
+        <!-- Индивидуальная съемка -->
+        <div class="service-card">
+            <div class="service-icon">📸</div>
+            <h3 class="service-name">Индивидуальная съемка</h3>
+            <div class="service-price">8 000 ₽</div>
+            <p class="service-description">Персональная фотосессия в студии или на локации</p>
+            <ul class="service-features">
+                <li>1,5 часа съемки</li>
+                <li>30 обработанных фотографий</li>
+                <li>2-3 образа</li>
+                <li>Рекомендации по образам</li>
+                <li>Помощь в позировании</li>
+                <li>Готовность фото: 7-10 дней</li>
+            </ul>
+            <a href="{% url 'contact' %}" class="service-button">Забронировать</a>
+        </div>
+
+        <!-- Свадебная съемка -->
+        <div class="service-card popular">
+            <div class="popular-badge">Популярно</div>
+            <div class="service-icon">💒</div>
+            <h3 class="service-name">Свадебная съемка</h3>
+            <div class="service-price">25 000 ₽</div>
+            <p class="service-description">Полное сопровождение вашего особенного дня</p>
+            <ul class="service-features">
+                <li>8 часов съемки</li>
+                <li>300+ обработанных фото</li>
+                <li>Утренняя подготовка</li>
+                <li>Церемония и банкет</li>
+                <li>Предсвадебная встреча</li>
+                <li>Все фото на USB-носителе</li>
+                <li>10 фото для соцсетей в день съемки</li>
+            </ul>
+            <a href="{% url 'contact' %}" class="service-button">Забронировать</a>
+        </div>
+
+        <!-- Семейная съемка -->
+        <div class="service-card">
+            <div class="service-icon">👨‍👩‍👧‍👦</div>
+            <h3 class="service-name">Семейная съемка</h3>
+            <div class="service-price">12 000 ₽</div>
+            <p class="service-description">Теплые и искренние кадры вашей семьи</p>
+            <ul class="service-features">
+                <li>2 часа съемки</li>
+                <li>50 обработанных фотографий</li>
+                <li>До 5 человек в кадре</li>
+                <li>Рекомендации по одежде</li>
+                <li>Естественные и постановочные кадры</li>
+                <li>Подбор локации</li>
+            </ul>
+            <a href="{% url 'contact' %}" class="service-button">Забронировать</a>
+        </div>
+
+        <!-- Love Story -->
+        <div class="service-card">
+            <div class="service-icon">💑</div>
+            <h3 class="service-name">Love Story</h3>
+            <div class="service-price">10 000 ₽</div>
+            <p class="service-description">Романтическая съемка для влюбленных пар</p>
+            <ul class="service-features">
+                <li>2 часа съемки</li>
+                <li>40 обработанных фото</li>
+                <li>2 локации на выбор</li>
+                <li>Помощь в позировании</li>
+                <li>Романтическая атмосфера</li>
+                <li>Советы по образам для пары</li>
+            </ul>
+            <a href="{% url 'contact' %}" class="service-button">Забронировать</a>
+        </div>
+
+        <!-- Беременность -->
+        <div class="service-card">
+            <div class="service-icon">🤰</div>
+            <h3 class="service-name">Съемка беременности</h3>
+            <div class="service-price">9 000 ₽</div>
+            <p class="service-description">Нежные кадры ожидания чуда</p>
+            <ul class="service-features">
+                <li>1,5 часа съемки</li>
+                <li>25 обработанных фото</li>
+                <li>Студия или природа</li>
+                <li>Партнер в кадре бесплатно</li>
+                <li>Нежные и трогательные образы</li>
+                <li>Конфиденциальность</li>
+            </ul>
+            <a href="{% url 'contact' %}" class="service-button">Забронировать</a>
+        </div>
+
+        <!-- Деловой портрет -->
+        <div class="service-card">
+            <div class="service-icon">💼</div>
+            <h3 class="service-name">Деловой портрет</h3>
+            <div class="service-price">6 000 ₽</div>
+            <p class="service-description">Профессиональные фото для бизнеса и LinkedIn</p>
+            <ul class="service-features">
+                <li>1 час съемки</li>
+                <li>15 обработанных фото</li>
+                <li>Студийная съемка</li>
+                <li>3 варианта обработки</li>
+                <li>Ретушь профессионального уровня</li>
+                <li>Быстрая готовность: 3-5 дней</li>
+            </ul>
+            <a href="{% url 'contact' %}" class="service-button">Забронировать</a>
+        </div>
+    </div>
+</div>
+
+<section class="booking-section">
+    <div class="container">
+        <div class="booking-content">
+            <h2 class="booking-title">Готовы создать красивые воспоминания?</h2>
+            <p class="booking-text">Свяжитесь со мной для обсуждения деталей вашей съемки. Я помогу выбрать подходящий пакет и ответлю на все вопросы.</p>
+            <a href="{% url 'contact' %}" class="service-button">Обсудить проект</a>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Телефон</strong>
+                    <span>+7 (900) 123-45-67</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <span>hello@anastasiaivanova.ru</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Instagram</strong>
+                    <span>@anastasia_photo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Добавляем плавную прокрутку к форме заказа
+    document.addEventListener('DOMContentLoaded', function() {
+        const bookingButtons = document.querySelectorAll('.service-button');
+
+        bookingButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === "{% url 'contact' %}") {
+                    e.preventDefault();
+                    // Плавная прокрутка к контактной форме
+                    document.querySelector('.booking-section').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

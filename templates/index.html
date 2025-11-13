@@ -1,0 +1,407 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .hero {
+        height: 100vh;
+        position: relative;
+        background: #000;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.7;
+    }
+
+    .hero-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        z-index: 2;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 300;
+        margin-bottom: 1rem;
+        letter-spacing: 3px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        font-weight: 300;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 12px 30px;
+        border: 1px solid white;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .cta-button:hover {
+        background: white;
+        color: black;
+    }
+
+    .categories {
+        padding: 6rem 0;
+        background: #fafafa;
+    }
+
+    .categories-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .categories-title {
+        font-weight: 300;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .categories-subtitle {
+        font-size: 1.1rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .category-card {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .category-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+    }
+
+    .category-card:hover .category-image {
+        transform: scale(1.1);
+    }
+
+    .category-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        color: white;
+        padding: 2rem;
+    }
+
+    .category-name {
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin-bottom: 0.5rem;
+    }
+
+    .category-description {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        line-height: 1.4;
+        margin-bottom: 1rem;
+    }
+
+    .category-features {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .feature-tag {
+        background: rgba(255,255,255,0.2);
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+    }
+
+    .category-link {
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: gap 0.3s;
+    }
+
+    .category-link:hover {
+        gap: 1rem;
+    }
+
+    .stats-section {
+        padding: 4rem 0;
+        background: white;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .stat-item {
+        padding: 2rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+
+        .category-card {
+            height: 300px;
+        }
+
+        .categories-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .categories-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<section class="hero">
+    {% if featured_photo %}
+    <img src="{{ featured_photo.image.url }}" alt="{{ featured_photo.title }}" class="hero-image">
+    {% endif %}
+    <div class="hero-content">
+        <h1 class="hero-title">АНАСТАСИЯ ИВАНОВА</h1>
+        <p class="hero-subtitle">Профессиональная фотосъемка свадеб, портретов и семейных мероприятий</p>
+        <a href="{% url 'contact' %}" class="cta-button">Связаться со мной</a>
+    </div>
+</section>
+
+<section class="categories">
+    <div class="container">
+        <div class="categories-header">
+            <h2 class="categories-title">Направления съемки</h2>
+            <p class="categories-subtitle">
+                Каждая история уникальна, и я нахожу особый подход к каждому клиенту.
+                От романтических свадеб до трогательных семейных моментов — я помогу сохранить ваши самые важные воспоминания.
+            </p>
+        </div>
+
+        <div class="categories-grid">
+            <!-- Свадебная съемка -->
+            <div class="category-card">
+                <img src="/static/images/wedding-preview.jpg" alt="Свадебная съемка" class="category-image">
+                <div class="category-overlay">
+                    <h3 class="category-name">Свадебная съемка</h3>
+                    <p class="category-description">
+                        Полное сопровождение вашего особенного дня — от утренней подготовки до первого танца.
+                        Естественные и эмоциональные кадры, которые расскажут историю вашей любви.
+                    </p>
+                    <div class="category-features">
+                        <span class="feature-tag">8+ часов съемки</span>
+                        <span class="feature-tag">300+ фото</span>
+                        <span class="feature-tag">Предсвадебная встреча</span>
+                    </div>
+                    <a href="{% url 'portfolio' %}?category=wedding" class="category-link">
+                        Смотреть работы
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Семейная съемка -->
+            <div class="category-card">
+                <img src="/static/images/family-preview.jpg" alt="Семейная съемка" class="category-image">
+                <div class="category-overlay">
+                    <h3 class="category-name">Семейная съемка</h3>
+                    <p class="category-description">
+                        Теплые и искренние кадры, передающие любовь и connection вашей семьи.
+                        Съемка в естественной обстановке или на красивых локациях на природе.
+                    </p>
+                    <div class="category-features">
+                        <span class="feature-tag">2 часа</span>
+                        <span class="feature-tag">До 5 человек</span>
+                        <span class="feature-tag">На природе или дома</span>
+                    </div>
+                    <a href="{% url 'portfolio' %}?category=family" class="category-link">
+                        Смотреть работы
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Индивидуальная съемка -->
+            <div class="category-card">
+                <img src="/static/images/portrait-preview.jpg" alt="Портретная съемка" class="category-image">
+                <div class="category-overlay">
+                    <h3 class="category-name">Портретная съемка</h3>
+                    <p class="category-description">
+                        Раскрываю вашу индивидуальность через объектив. Студийная или локационная съемка,
+                        которая подчеркнет вашу уникальность и создаст потрясающие кадры для соцсетей или личного архива.
+                    </p>
+                    <div class="category-features">
+                        <span class="feature-tag">1.5 часа</span>
+                        <span class="feature-tag">2-3 образа</span>
+                        <span class="feature-tag">Студия/локация</span>
+                    </div>
+                    <a href="{% url 'portfolio' %}?category=portrait" class="category-link">
+                        Смотреть работы
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Love Story -->
+            <div class="category-card">
+                <img src="/static/images/lovestory-preview.jpg" alt="Love Story" class="category-image">
+                <div class="category-overlay">
+                    <h3 class="category-name">Love Story</h3>
+                    <p class="category-description">
+                        Романтическая история ваших отношений в кадрах. Прогулки по городу,
+                        уютные кафе или живописные парки — создадим атмосферные фотографии, полные чувств и эмоций.
+                    </p>
+                    <div class="category-features">
+                        <span class="feature-tag">2 часа</span>
+                        <span class="feature-tag">2 локации</span>
+                        <span class="feature-tag">Романтическая атмосфера</span>
+                    </div>
+                    <a href="{% url 'portfolio' %}?category=lovestory" class="category-link">
+                        Смотреть работы
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Съемка беременности -->
+            <div class="category-card">
+                <img src="/static/images/pregnancy-preview.jpg" alt="Съемка беременности" class="category-image">
+                <div class="category-overlay">
+                    <h3 class="category-name">Съемка беременности</h3>
+                    <p class="category-description">
+                        Нежные и трогательные кадры ожидания чуда. Создаю комфортную атмосферу,
+                        чтобы запечатлеть этот особенный период вашей жизни с любовью и теплотой.
+                    </p>
+                    <div class="category-features">
+                        <span class="feature-tag">1.5 часа</span>
+                        <span class="feature-tag">Студия/природа</span>
+                        <span class="feature-tag">Партнер включен</span>
+                    </div>
+                    <a href="{% url 'portfolio' %}?category=pregnancy" class="category-link">
+                        Смотреть работы
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Деловой портрет -->
+            <div class="category-card">
+                <img src="/static/images/business-preview.jpg" alt="Деловой портрет" class="category-image">
+                <div class="category-overlay">
+                    <h3 class="category-name">Деловой портрет</h3>
+                    <p class="category-description">
+                        Профессиональные фотографии для вашего бренда, сайта или LinkedIn.
+                        Создам образ, который отражает ваш профессионализм и уверенность.
+                    </p>
+                    <div class="category-features">
+                        <span class="feature-tag">1 час</span>
+                        <span class="feature-tag">3 варианта обработки</span>
+                        <span class="feature-tag">Быстрая готовность</span>
+                    </div>
+                    <a href="{% url 'portfolio' %}?category=business" class="category-link">
+                        Смотреть работы
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Довольных клиентов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Лет опыта</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Успешных проектов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Клиентов возвращаются</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Анимация появления карточек при скролле
+    document.addEventListener('DOMContentLoaded', function() {
+        const categoryCards = document.querySelectorAll('.category-card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        categoryCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    });
+</script>
+{% endblock %}
